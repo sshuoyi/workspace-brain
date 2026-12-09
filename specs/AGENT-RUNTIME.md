@@ -1,6 +1,6 @@
 # 首个 Agent Runtime：本机 Codex App Server
 
-状态：设计提案，待团队评审。本文定义控制台与 Agent Runtime 的边界，不锁定控制台 UI 技术栈或团队长期使用的 Agent。
+状态：设计基线待团队评审；本机 Codex App Server 首个适配器已有 MVP 实现。本文定义控制台与 Agent Runtime 的边界，不锁定团队长期使用的 Agent。
 
 ## 决策摘要
 
@@ -75,7 +75,9 @@ sequenceDiagram
 
 ## 首版范围与明确不做
 
-首个可用切片只需支持：手动选择一个已注册项目和仓库、检查 Codex Runtime 可用、在仓库根目录新建会话、装配并展示上下文来源、查看输出与审批事件、发送后续消息、取消会话、在任务记录中整理结果。
+当前可运行切片支持：手动选择一个已注册项目和仓库、在仓库根目录新建会话、装配并展示上下文来源、查看输出与审批事件、发送后续消息、请求中断、结束连接以及从本机索引恢复会话。未实现 Codex CLI 版本协商；启动握手或所需方法不兼容时，控制台显示 Runtime 错误，不会启动备用的 shell 命令执行路径。
+
+适配器使用 App Server 的 stdio JSON-RPC 通道，并在初始化能力中声明 `experimentalApi` 与 `requiredHumanApproval`，以接收支持的一次性命令审批请求。该能力声明不更改 Codex sandbox 或审批策略；所有访问仍由 Codex 当前配置决定。
 
 首版不做：多 Agent 调度、无人值守自主执行、自动批准审批、云端会话同步、跨团队凭据同步、将 Agent 对话全文上传到知识仓库、自动把会话结论写成团队规范。
 
@@ -89,4 +91,4 @@ sequenceDiagram
 - [ ] Runtime 不兼容、启动失败或路径不明确时给出可操作错误，并且不回退到扩大权限的执行方式。
 - [ ] 完成一次真实的小型任务演练：从任务记录启动，完成一个仓库内修改，成员复查变更及验证证据，再将结果写回任务记录。
 
-本设计的选择依据、替代方案和风险见[Runtime 决策记录](../.agents/notes/proposed/architecture/2026-12-09-codex-app-server-runtime.md)。
+本设计的实现依据、替代方案和风险见[Runtime 决策记录](../.agents/notes/implemented/architecture/2026-12-09-codex-app-server-runtime.md)。

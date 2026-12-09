@@ -1,6 +1,6 @@
 # Workspace Brain
 
-这是团队项目的长期知识目录，面向成员和开发 Agent。它保存经团队确认的项目知识，并为 Agent 指向当前任务所需的资料。
+这是团队项目的长期知识目录，面向成员和开发 Agent。它保存经团队确认的项目知识，并为 Agent 指向当前任务所需的资料。本仓库包含一个可运行的本机控制台 MVP，启动方式见 [README 快速启动](README.md#快速启动)。
 
 ## 已确认的架构基线
 
@@ -17,7 +17,7 @@
 - [Context Resolver](specs/CONTEXT-RESOLVER.md)：按项目、代码仓库、平台和任务选择上下文。
 - [首个 Agent Runtime](specs/AGENT-RUNTIME.md)：通过隔离适配器接入本机 Codex App Server。
 
-这些文档当前是设计提案，评审通过后再作为团队强制流程。Codex App Server 目前处于实验阶段；协议候选和实现隔离方式尚待团队确认。
+任务闭环与 Context Resolver 仍是待评审提案；本机 Codex App Server 适配器已有 MVP 实现，协议仍处于实验阶段，需要团队完成一次真实任务演练后再作为强制流程。
 
 ## Agent 读取约定
 

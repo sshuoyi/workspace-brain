@@ -4,7 +4,21 @@
 
 人表达意图，项目知识负责保持长期上下文，Agent 在真实代码仓库中执行，模型 Gateway 提供可替换的模型 API 接入。
 
-本仓库当前承载产品架构和团队工作流设计；控制台应用代码尚未开始。
+本仓库同时承载产品架构、团队工作流设计和可运行的本机控制台 MVP。
+
+## 快速启动
+
+需要 Node.js 20+、本机已安装并完成登录的 Codex CLI。控制台不依赖 npm 第三方包：
+
+~~~sh
+npm start
+~~~
+
+打开终端打印的 `http://127.0.0.1:4317` 地址。首次使用时登记项目知识目录和至少一个代码仓库；知识目录需要有 `00-INDEX.md`，仓库填写本机绝对路径。接着选择仓库、写下任务目标、确认要装载的知识文件并启动会话。
+
+界面支持多个项目与多个平台仓库、项目资料预览、Codex 输出、审批请求、继续对话、回合中断，以及本机会话恢复。每位成员需要分别登记自己机器上的目录。
+
+本机目录登记和会话索引保存在系统用户配置目录中的 `WorkspaceBrain/registry.json`（可通过 `WORKSPACE_BRAIN_HOME` 指定目录）。控制台仅监听回环地址；Agent 的读写范围和审批仍由 Codex 自身配置管理。App Server 为实验接口，升级 Codex CLI 后应重新检查会话、事件与审批流程。
 
 ## 产品方向
 
@@ -53,7 +67,7 @@
 - [Context Resolver 设计](specs/CONTEXT-RESOLVER.md)：项目上下文选择和 Agent 启动要求。
 - [首个 Agent Runtime](specs/AGENT-RUNTIME.md)：Codex App Server 适配、会话边界与风险控制。
 
-架构基线已确认；Runtime、任务闭环与 Context Resolver 设计仍待团队评审。Codex App Server 是首个实现候选，不代表对实验协议作长期承诺。
+架构基线已确认；任务闭环与 Context Resolver 仍待团队评审。控制台已实现首个 Codex App Server 适配器，协议仍是可替换的实验接口。
 
 ## 设计原则
 

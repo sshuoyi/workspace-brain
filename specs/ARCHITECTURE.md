@@ -4,7 +4,7 @@
 
 ## 产品定位
 
-工作台是团队共享的一套本地优先开发控制台产品。控制台提供项目注册、知识入口、任务记录和 Agent 启动能力。它不是项目代码仓库，也不要求团队把现有代码迁入控制台目录。
+工作台是团队共享的一套本地优先开发控制台产品。当前 MVP 由无第三方依赖的 Node.js 本机 HTTP 服务和静态浏览器界面组成，监听 `127.0.0.1`。控制台提供项目注册、知识入口、任务记录和 Agent 启动能力。它不要求团队把现有代码迁入控制台目录。
 
 架构决策与取舍记录见[控制台与项目注册边界](../.agents/notes/implemented/architecture/2026-12-09-console-project-registration.md)。
 
@@ -42,6 +42,8 @@ flowchart LR
 
 项目文件保留在其原位置。稳定 ID 用于任务记录和跨成员映射；每位成员的本机注册状态把这些 ID 映射到自己的知识目录与代码仓库绝对路径。注册只建立路径关系；移除登记不得删除、移动或修改这些目录。知识目录与代码仓库可分别使用团队已有的版本控制和协作方式。
 
+MVP 将本机映射写入当前用户配置目录下的 `WorkspaceBrain/registry.json`，不进入项目 Git。Web UI 的写请求校验本机来源和进程内随机令牌；HTTP 服务只绑定 loopback。注册路径仍不是文件系统沙箱，Agent 权限由 Codex 和操作系统控制。
+
 本机注册项保存各成员自己的本地路径。团队共享的是同一套控制台产品、项目知识和代码仓库；MVP 不要求集中式账号、路径同步服务或服务器持有团队成员的本地目录。
 
 ## 工作不变量
@@ -53,11 +55,11 @@ flowchart LR
 5. 项目知识以 Markdown 为主；只有需要稳定机器读写、生成或校验时才引入结构化格式。
 6. Magpie 是可替换的模型网关选项，不是 Agent Runtime。
 
-## 首个 Agent Runtime 提案
+## 首个 Agent Runtime
 
 第一版优先评估本机 Codex App Server。它为控制台提供持久会话、事件流和交互式审批所需的进程协议；Context Resolver 通过 Runtime 适配器把有界的项目上下文注入会话，并将代码仓库根目录作为工作目录。控制台不直接依赖 Codex JSON-RPC 消息结构。
 
-App Server 当前为实验接口，可能随 Codex CLI 更新而变化。该选择只确定首个适配目标，不把 Codex 协议写入项目注册、任务记录或团队知识格式。详细生命周期、降级策略和验收边界见[Agent Runtime 设计](AGENT-RUNTIME.md)与[决策记录](../.agents/notes/proposed/architecture/2026-12-09-codex-app-server-runtime.md)。
+App Server 当前为实验接口，可能随 Codex CLI 更新而变化。该实现只确定首个适配目标，不把 Codex 协议写入项目注册、任务记录或团队知识格式。详细生命周期、降级策略和验收边界见[Agent Runtime 设计](AGENT-RUNTIME.md)与[决策记录](../.agents/notes/implemented/architecture/2026-12-09-codex-app-server-runtime.md)。
 
 ## MVP 范围
 
