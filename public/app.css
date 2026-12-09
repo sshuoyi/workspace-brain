@@ -226,12 +226,15 @@ textarea:focus, input:focus { border-color: rgba(141,224,194,.46); box-shadow: 0
 .modal-heading { display: flex; justify-content: space-between; align-items: start; }
 .modal-heading h2 { margin: 6px 0 0; font-size: 19px; font-weight: 600; }
 .modal-close { font-size: 20px; color: #8d98a6; }
-.modal-copy { color: #8994a2; font-size: 10px; margin: 11px 0 19px; }
+.modal-copy { color: #8994a2; font-size: 12px; margin: 11px 0 19px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-field { display: grid; gap: 6px; min-width: 0; }
-.form-field > span { color: #bac4d0; font-size: 9px; display: flex; justify-content: space-between; }
-.form-field small { color: #737f8d; font-size: 8px; font-weight: 400; }
-.form-field input, .repo-row input, .repo-row select { min-width: 0; width: 100%; border: 1px solid rgba(174,189,208,.14); background: #111720; border-radius: 6px; outline: 0; padding: 9px; color: #d9e0e8; font-size: 10px; }
+.form-field > span { color: #bac4d0; font-size: 12px; display: flex; justify-content: space-between; }
+.form-field small { color: #8b97a5; font-size: 10px; font-weight: 400; }
+.form-field input, .repo-row input, .repo-row select { min-width: 0; width: 100%; border: 1px solid rgba(174,189,208,.2); background: #111720; border-radius: 6px; outline: 0; padding: 9px 12px; color: #e3e9ef; font-size: 14px; }
+.form-field input { min-height: 40px; }
+.repo-row input, .repo-row select { min-height: 38px; padding: 8px; font-size: 12px; }
+.form-field input::placeholder, .repo-row input::placeholder { color: #9ba7b5; opacity: 1; }
 .full-field { grid-column: 1 / -1; }
 .repo-form-heading { display: flex; align-items: end; justify-content: space-between; margin: 22px 0 9px; }
 .small-button { font-size: 9px; padding: 6px 8px; }
