@@ -24,7 +24,7 @@
 | Agent Runtime | 在选定代码仓库里阅读、修改和验证代码 |
 | Model Gateway | 统一模型 API 配置；Magpie 可作为其中一种实现 |
 
-项目知识、Agent Runtime 和 Model Gateway 相互解耦。第一版先接入一个现有 Agent，保留它的原生交互方式，不自建 Agent 编排平台。
+项目知识、Agent Runtime 和 Model Gateway 相互解耦。首个 Runtime 选择本机 Codex App Server，控制台通过薄适配器启动持久会话；协议仍标记为实验性，所有 Codex 特有逻辑都留在适配器内，不自建 Agent 编排平台。
 
 ## 团队工作模式
 
@@ -40,7 +40,8 @@
 - Markdown 优先的项目知识约定。
 - 跨仓库任务闭环与多端验收记录。
 - 可追溯的 Context Resolver：索引、平台映射和关键词检索优先。
-- 启动一个现有 Agent CLI，并通过可替换 Gateway 调用团队选定的模型。
+- 以 Codex App Server 作为首个 Agent Runtime，通过隔离适配器启动持久会话；协议升级不扩散到项目注册和任务模型。
+- 在运行时支持范围内，通过已有 Gateway 配置接入团队选定的模型；控制台不读取或保存密钥。
 
 复杂设计编辑器、多 Agent 调度、向量数据库、云端项目注册同步暂不进入 MVP。
 
@@ -50,8 +51,9 @@
 - [架构基线](specs/ARCHITECTURE.md)：组件边界、项目注册和 MVP 范围。
 - [任务闭环设计](specs/TASK-WORKFLOW.md)：待办、执行记录与完成判定。
 - [Context Resolver 设计](specs/CONTEXT-RESOLVER.md)：项目上下文选择和 Agent 启动要求。
+- [首个 Agent Runtime](specs/AGENT-RUNTIME.md)：Codex App Server 适配、会话边界与风险控制。
 
-架构基线已确认；任务闭环与 Context Resolver 仍是待评审设计。
+架构基线已确认；Runtime、任务闭环与 Context Resolver 设计仍待团队评审。Codex App Server 是首个实现候选，不代表对实验协议作长期承诺。
 
 ## 设计原则
 

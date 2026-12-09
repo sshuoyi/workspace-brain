@@ -15,8 +15,9 @@
 
 - [跨仓库任务闭环](specs/TASK-WORKFLOW.md)：区分待办与执行记录，记录多端验收。
 - [Context Resolver](specs/CONTEXT-RESOLVER.md)：按项目、代码仓库、平台和任务选择上下文。
+- [首个 Agent Runtime](specs/AGENT-RUNTIME.md)：通过隔离适配器接入本机 Codex App Server。
 
-这两份文档当前是设计提案，评审通过后再作为团队强制流程。
+这些文档当前是设计提案，评审通过后再作为团队强制流程。Codex App Server 目前处于实验阶段；协议候选和实现隔离方式尚待团队确认。
 
 ## Agent 读取约定
 

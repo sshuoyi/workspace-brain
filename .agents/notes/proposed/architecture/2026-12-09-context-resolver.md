@@ -10,7 +10,7 @@ Status: proposed
 
 Resolver 根据当前项目注册、选定的代码仓库、平台标签和任务范围，先读项目索引与适用规范，再以显式链接和关键词检索相关业务资料、决策和踩坑记录。每次输出来源文件清单；无法唯一识别项目或发现规范冲突时暂停自动选择。具体步骤和边界见[Context Resolver 设计](../../../../specs/CONTEXT-RESOLVER.md)。
 
-v1 使用确定性规则与关键词检索，不引入向量数据库。控制台或轻量启动器负责将所选知识传给 Agent，并保持 Agent 的工作目录在代码仓库根目录。具体注入接口等选择首个 Agent Runtime 后再决定。
+v1 使用确定性规则与关键词检索，不引入向量数据库。控制台或轻量启动器负责将有界上下文传给 Agent，并保持 Agent 的工作目录在代码仓库根目录。首个注入目标选择本机 Codex App Server，具体映射限定在 Runtime Adapter；其接口和实验协议风险见[Runtime 设计](../../../../specs/AGENT-RUNTIME.md)。
 
 ## Alternatives considered
 
